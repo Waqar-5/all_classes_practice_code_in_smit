@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        /* Basic Styling for Form */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .form-group input.error {
+            border-color: red;
+        }
+
+        .form-group span.error-message {
+            color: red;
+            font-size: 12px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <h2>Registration Form</h2>
+        <form id="registrationForm">
+            <!-- Name Field -->
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required>
+                <span class="error-message" id="nameError"></span>
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+                <span class="error-message" id="emailError"></span>
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+                <span class="error-message" id="passwordError"></span>
+            </div>
+
+            <!-- Confirm Password Field -->
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                <span class="error-message" id="confirmPasswordError"></span>
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <script>
+        // Form validation logic
+        document.getElementById("registrationForm").addEventListener("submit", function(event) {
+            // Prevent form submission if there are errors
+            event.preventDefault();
+
+            // Clear previous error messages
+            clearErrors();
+
+            let formIsValid = true;
+
+            // Validate Name
+            const name = document.getElementById("name").value.trim();
+            if (name === "") {
+                showError("name", "Name is required.");
+                formIsValid = false;
+            }
+
+            // Validate Email
+            const email = document.getElementById("email").value.trim();
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (email === "") {
+                showError("email", "Email is required.");
+                formIsValid = false;
+            } else if (!emailRegex.test(email)) {
+                showError("email", "Please enter a valid email.");
+                formIsValid = false;
+            }
+
+            // Validate Password
+            const password = document.getElementById("password").value.trim();
+            if (password === "") {
+                showError("password", "Password is required.");
+                formIsValid = false;
+            } else if (password.length < 6) {
+                showError("password", "Password must be at least 6 characters.");
+                formIsValid = false;
+            }
+
+            // Validate Confirm Password
+            const confirmPassword = document.getElementById("confirmPassword").value.trim();
+            if (confirmPassword === "") {
+                showError("confirmPassword", "Please confirm your password.");
+                formIsValid = false;
+            } else if (confirmPassword !== password) {
+                showError("confirmPassword", "Passwords do not match.");
+                formIsValid = false;
+            }
+
+            // If the form is valid, show a success message (this could be a server request in a real application)
+            if (formIsValid) {
+                alert("Registration successful!");
+                // You could send the form data to a server here using fetch or AJAX
+            }
+        });
+
+        // Function to show error message
+        function showError(field, message) {
+            document.getElementById(`${field}`).classList.add("error");
+            document.getElementById(`${field}Error`).textContent = message;
+        }
+
+        // Function to clear previous error messages
+        function clearErrors() {
+            const inputs = document.querySelectorAll("input");
+            inputs.forEach(input => input.classList.remove("error"));
+
+            const errorMessages = document.querySelectorAll(".error-message");
+            errorMessages.forEach(msg => msg.textContent = "");
+        }
+    </script>
+
+</body>
+
+</html>

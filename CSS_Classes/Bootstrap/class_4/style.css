@@ -1,0 +1,5 @@
+.mycards:hover{
+cursor: pointer;
+/* transform: scale(0.7); */
+transition: all 0.5 ease-in-out;
+}

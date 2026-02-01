@@ -1,0 +1,50 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container{
+    align-items: center;
+    margin: 0 auto;
+}
+
+h1{
+    text-align: center;
+    margin-top: 30px;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+hr{
+    /* margin-top: 12px; */
+    width: 70%;
+    margin: 0 auto;
+}
+ul {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    word-spacing: 10px;
+}
+
+ul li{
+    display: inline-block;
+    margin: 0 auto;
+
+}
+
+.images {
+    text-align: center; 
+    margin-top: 10px;
+}
+
+.images img {
+    display: inline-block; 
+    margin: 0 auto; 
+}
+
+p{
+    text-align: center;
+    padding: 20px;
+    margin: 0 auto;
+}

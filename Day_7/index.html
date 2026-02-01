@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 7 on form</title>
+</head>
+<body>
+    <center>
+
+        <h1>All about Form</h1>
+        
+        <form action="./register.htm" method="post">
+            <fieldset>
+                <legend>Register Form!</legend>
+                <label for="fname">Full name:
+                </label>
+                <input type="text" name="fname" id="fname" placeholder="Type your full name" required>
+                <br><br>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required placeholder="Type Your Email">
+                <br><br>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required placeholder="Type Your Password">
+                <br><br>
+                <label for="gender">Gender:</label>
+                <input type="radio" name="gender" id="male">
+                <label for="male">Male</label>
+                <input type="radio" name="gender" id="female">
+                <label for="female">Female</label>
+                <input type="radio" name="gender" id="other"> 
+            <label for="other">other</label>
+            <br><br>
+            <label for="my_file">Choose file:</label>
+            <input type="file" name="my_file" id="my_file" required>
+            <br><br>
+            <label for="city">Select your city</label>
+            <select>
+                <option value="Karachi">Karachi</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Larkana">Larkana</option>
+                <option value="Dadu">Dadu</option>
+            </select>
+            <br><br>
+            <label>Select your hobbies:</label>
+            <input type="checkbox" name="hobby" id="cricket" value="Cricket">
+            <label for="cricket">Cricket</label>
+            <input type="checkbox" name="hobby" id="hockay" value="Hockay">
+            <label for="hockay">Hockay</label>
+            <input type="checkbox" name="hobby" id="football" value="Football">
+            <label for="football">Football</label>
+            <br><br>
+            <label for="registeration">Click on submit button to submit form:</label>
+            <input type="submit" value="Register" id="registeration" name="registeration">
+            <br><br>
+            <label for="reset">Click on reset button to reset form:</label>
+            <input type="reset" value="Reset" id="reset" name="reset">
+            <br><br>
+            <label for="image">Submit Button:</label>
+            <input type="image" id="image" name="image" src="./assets/images.jpg"  width="80" height="30">
+            
+            
+            
+            
+        </fieldset>
+    </form>
+</center>
+</body>
+</html>
